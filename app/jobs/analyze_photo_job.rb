@@ -6,7 +6,7 @@ class AnalyzePhotoJob < ApplicationJob
     image_url = Rails.application.routes.url_helpers.rails_blob_url(photo.image, only_path: false, host: 'localhost:3000')
 
     claude_service = ClaudeService.new
-    analysis = claude_service.analyze_image(image_url)
+    analysis = claude_service.analyze_image(image_url, photo.exif_data)
 
     photo.update(analysis: analysis)
   rescue StandardError => e

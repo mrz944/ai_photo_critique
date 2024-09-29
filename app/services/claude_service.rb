@@ -13,13 +13,13 @@ class ClaudeService
     )
   end
 
-  def analyze_image(image_url)
+  def analyze_image(image_url, exif_data)
     raw_image, media_type = image_to_raw_with_type(image_url)
 
     model_id = 'anthropic.claude-3-5-sonnet-20240620-v1:0'
     system_prompts = [
       {
-        text: 'You are an app that analyze images and provide tips to improve the photo.'
+        text: 'You are an app that analyzes images and provides tips to improve the photo based on the image content and camera settings. Give tip to each camera setting. Respond in markdown format.'
       }
     ]
     messages = [
@@ -27,7 +27,10 @@ class ClaudeService
         role: 'user',
         content: [
           {
-            text: 'Please analyze this image and provide tips to improve the photo.'
+            text: "Please analyze this image and provide tips to improve the photo.\n\n" +
+                  "Here are the camera settings used:\n" +
+                  "#{exif_data}\n\n" +
+                  "Based on these settings and the image content, provide specific tips for improvement."
           },
           {
             image: {
@@ -40,7 +43,7 @@ class ClaudeService
         ]
       }
     ]
-    
+
     response = @client.converse({
       model_id: model_id,
       messages: messages,
