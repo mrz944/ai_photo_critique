@@ -24,9 +24,6 @@ module AiPhotoCritic
     # config.time_zone = "Central Time (US & Canada)"
     # config.eager_load_paths << Rails.root.join("extras")
 
-    # Set ActiveJob queue adapter
-    config.active_job.queue_adapter = :async
-
     # Configure ActiveStorage to use rails_blob_url for generating URLs
     config.active_storage.resolve_model_to_route = :rails_storage_proxy
   end

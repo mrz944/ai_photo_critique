@@ -83,4 +83,10 @@ Rails.application.configure do
 
   # Set the host for URL generation
   Rails.application.routes.default_url_options[:host] = 'localhost:3000'
+
+  # Configure Good Job for development
+  config.active_job.queue_adapter = :good_job
+  config.good_job.execution_mode = :async
+  config.good_job.max_threads = 5
+  config.good_job.poll_interval = 30 # seconds
 end

@@ -71,8 +71,19 @@ Rails.application.configure do
   # config.cache_store = :mem_cache_store
 
   # Use a real queuing backend for Active Job (and separate queues per environment).
-  # config.active_job.queue_adapter = :resque
+  config.active_job.queue_adapter = :good_job
   # config.active_job.queue_name_prefix = "ai_photo_critic_production"
+
+  # Configure Good Job for production
+  # TODO: change good_job to :external
+  config.good_job.execution_mode = :async
+  config.good_job.max_threads = 5
+  config.good_job.poll_interval = 30 # seconds
+  config.good_job.enable_cron = true
+  config.good_job.cron = {
+    # Add any cron jobs here if needed
+    # example: "0 0 * * *" => "MyJob.perform_later"
+  }
 
   # Disable caching for Action Mailer templates even if Action Controller
   # caching is enabled.
