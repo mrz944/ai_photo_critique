@@ -1,0 +1,27 @@
+class PhotosController < ApplicationController
+  def new
+    @photo = Photo.new
+  end
+
+  def create
+    @photo = Photo.new(photo_params)
+    if @photo.save
+      AnalyzePhotoJob.perform_later(@photo.id)
+      redirect_to analyze_photos_path(photo_id: @photo.id), notice: 'Photo uploaded successfully. Analysis in progress...'
+    else
+      render :new
+    end
+  end
+
+  def analyze
+    @photo = Photo.find(params[:photo_id])
+  rescue ActiveRecord::RecordNotFound
+    redirect_to root_path, alert: 'Photo not found.'
+  end
+
+  private
+
+  def photo_params
+    params.require(:photo).permit(:image)
+  end
+end

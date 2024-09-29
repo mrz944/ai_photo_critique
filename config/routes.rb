@@ -10,5 +10,9 @@ Rails.application.routes.draw do
   get "manifest" => "rails/pwa#manifest", as: :pwa_manifest
 
   # Defines the root path route ("/")
-  # root "posts#index"
+  root 'photos#new'
+  
+  resources :photos, only: [:new, :create] do
+    get 'analyze', on: :collection
+  end
 end

@@ -1,0 +1,16 @@
+class AnalyzePhotoJob < ApplicationJob
+  queue_as :default
+
+  def perform(photo_id)
+    photo = Photo.find(photo_id)
+    image_url = Rails.application.routes.url_helpers.rails_blob_url(photo.image, only_path: false, host: 'localhost:3000')
+
+    claude_service = ClaudeService.new
+    analysis = claude_service.analyze_image(image_url)
+
+    photo.update(analysis: analysis)
+  rescue StandardError => e
+    Rails.logger.error "Error analyzing photo #{photo_id}: #{e.message}"
+    photo.update(analysis: "Error: Unable to analyze the image. Please try again later.")
+  end
+end
