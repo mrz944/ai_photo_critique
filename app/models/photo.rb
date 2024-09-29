@@ -8,6 +8,11 @@ class Photo < ApplicationRecord
 
   before_save :store_exif_data
 
+  # Add a method to access highlight_data as a hash
+  def highlight_data_hash
+    JSON.parse(highlight_data) if highlight_data.present?
+  end
+
   private
 
   def acceptable_image

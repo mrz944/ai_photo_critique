@@ -1,8 +1,15 @@
 <div class="max-w-4xl mx-auto mt-8 p-6 bg-white rounded-lg shadow-md">
   <h1 class="text-2xl font-bold mb-4">Photo Analysis</h1>
 
-  <div class="mb-6">
-    <%= image_tag @photo.image, class: "w-full rounded-lg shadow-md" %>
+  <div class="mb-6 relative" id="photo-container">
+    <%= image_tag @photo.image, class: "w-full rounded-lg shadow-md", id: "analyzed-photo" %>
+    <div id="highlights-container"></div>
+  </div>
+
+  <div class="mb-4">
+    <button id="toggle-highlights" class="px-4 py-2 bg-blue-500 text-white rounded hover:bg-blue-600">
+      Hide Highlights
+    </button>
   </div>
 
   <div class="bg-gray-100 p-4 rounded-lg mb-6">
@@ -44,4 +51,84 @@
       location.reload();
     }, 10000);
   <% end %>
+
+  // Create and position highlights
+  document.addEventListener('DOMContentLoaded', function() {
+    const photoContainer = document.getElementById('photo-container');
+    const highlightsContainer = document.getElementById('highlights-container');
+    const photo = document.getElementById('analyzed-photo');
+    const toggleButton = document.getElementById('toggle-highlights');
+
+    const highlightData = <%= raw @highlight_data.to_json %>;
+
+    if (highlightData && highlightData.highlights) {
+      highlightData.highlights.forEach((highlight, index) => {
+        const highlightElement = document.createElement('div');
+        highlightElement.classList.add('highlight');
+        highlightElement.style.position = 'absolute';
+        highlightElement.style.border = '2px solid yellow';
+        highlightElement.style.backgroundColor = 'rgba(255, 255, 0, 0.3)';
+        highlightElement.style.left = `${highlight.x * 100}%`;
+        highlightElement.style.top = `${highlight.y * 100}%`;
+        highlightElement.style.width = `${highlight.width * 100}%`;
+        highlightElement.style.height = `${highlight.height * 100}%`;
+
+        const tooltip = document.createElement('div');
+        tooltip.classList.add('tooltip');
+        tooltip.textContent = highlight.tip;
+        tooltip.style.position = 'absolute';
+        tooltip.style.backgroundColor = 'white';
+        tooltip.style.padding = '5px';
+        tooltip.style.borderRadius = '3px';
+        tooltip.style.boxShadow = '0 2px 4px rgba(0,0,0,0.2)';
+        tooltip.style.display = 'none';
+
+        highlightElement.appendChild(tooltip);
+        highlightsContainer.appendChild(highlightElement);
+
+        highlightElement.addEventListener('mouseenter', () => {
+          tooltip.style.display = 'block';
+        });
+
+        highlightElement.addEventListener('mouseleave', () => {
+          tooltip.style.display = 'none';
+        });
+      });
+    }
+
+    // Toggle highlights visibility
+    toggleButton.addEventListener('click', () => {
+      highlightsContainer.classList.toggle('hidden');
+      toggleButton.textContent = highlightsContainer.classList.contains('hidden') ? 'Show Highlights' : 'Hide Highlights';
+    });
+  });
 </script>
+
+<style>
+  #photo-container {
+    position: relative;
+  }
+
+  #highlights-container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+  }
+
+  #highlights-container.hidden {
+    display: none;
+  }
+
+  .highlight {
+    pointer-events: auto;
+    cursor: pointer;
+  }
+
+  .tooltip {
+    z-index: 10;
+    pointer-events: none;
+  }
+</style>
