@@ -1,0 +1,56 @@
+# fly.toml app configuration file generated for ai-photo-critic on 2024-09-30T01:22:46+02:00
+#
+# See https://fly.io/docs/reference/configuration/ for information about how to use this file.
+#
+
+app = 'ai-photo-critic'
+primary_region = 'waw'
+console_command = '/rails/bin/rails console'
+
+[build]
+
+[deploy]
+  release_command = './bin/rails db:prepare'
+
+[processes]
+  app = "bundle exec puma -C config/puma.rb"
+  # TODO: change good_job to :external
+  # worker = "bundle exec good_job start"
+
+[env]
+  # Set RAILS_MASTER_KEY as a secret using `fly secrets set RAILS_MASTER_KEY=<your-master-key>`
+  # Set DATABASE_URL as a secret using `fly secrets set DATABASE_URL=<your-database-url>`
+  RAILS_LOG_TO_STDOUT = "true"
+  RAILS_SERVE_STATIC_FILES = "true"
+
+[http_service]
+  internal_port = 3000
+  force_https = true
+  auto_stop_machines = 'stop'
+  auto_start_machines = true
+  min_machines_running = 0
+  processes = ['app']
+
+[checks]
+  [checks.status]
+    port = 3000
+    type = 'http'
+    interval = '10s'
+    timeout = '2s'
+    grace_period = '5s'
+    method = 'GET'
+    path = '/up'
+    protocol = 'http'
+    tls_skip_verify = false
+
+    [checks.status.headers]
+      X-Forwarded-Proto = 'https'
+
+[[vm]]
+  memory = '1gb'
+  cpu_kind = 'shared'
+  cpus = 1
+  
+[[statics]]
+  guest_path = '/rails/public'
+  url_prefix = '/'
