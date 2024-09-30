@@ -45,6 +45,9 @@ gem "faraday"
 # AWS SDK for Bedrock Runtime
 gem 'aws-sdk-bedrockruntime'
 
+# AWS SDK for S3
+gem 'aws-sdk-s3', require: false
+
 # EXIF data extraction
 gem 'exif'
 
