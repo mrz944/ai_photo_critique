@@ -8,8 +8,8 @@ class ClaudeService
     @client = Aws::BedrockRuntime::Client.new(
       region: 'eu-central-1',
       credentials: Aws::Credentials.new(
-        Rails.application.credentials.aws[:access_key_id],
-        Rails.application.credentials.aws[:secret_access_key]
+        Rails.application.credentials.dig(:aws, :bedrock, :access_key_id),
+        Rails.application.credentials.dig(:aws, :bedrock, :secret_access_key)
       )
     )
   end
