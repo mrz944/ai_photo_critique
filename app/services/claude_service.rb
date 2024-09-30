@@ -1,6 +1,5 @@
 require 'aws-sdk-bedrockruntime'
 require 'base64'
-require 'open-uri'
 require 'json'
 
 class ClaudeService
@@ -14,9 +13,7 @@ class ClaudeService
     )
   end
 
-  def analyze_image(image_url, exif_data)
-    raw_image, media_type = image_to_raw_with_type(image_url)
-
+  def analyze_image(file_content, content_type, exif_data)
     model_id = 'anthropic.claude-3-5-sonnet-20240620-v1:0'
     system_prompts = [
       {
@@ -48,9 +45,9 @@ class ClaudeService
           },
           {
             image: {
-              format: media_type.split('/').last,
+              format: content_type.split('/').last,
               source: {
-                bytes: raw_image
+                bytes: file_content
               }
             }
           }
@@ -82,14 +79,6 @@ class ClaudeService
   end
 
   private
-
-  def image_to_raw_with_type(image_url)
-    uri = URI.parse(image_url)
-    image_data = uri.open
-    media_type = image_data.content_type || 'image/jpeg' # Default to JPEG if not detected
-    raw_image = image_data.read
-    [raw_image, media_type]
-  end
 
   def extract_analysis_and_highlights(response_text)
     # Split the response into analysis and highlight data

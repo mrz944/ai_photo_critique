@@ -3,10 +3,11 @@ class AnalyzePhotoJob < ApplicationJob
 
   def perform(photo_id)
     photo = Photo.find(photo_id)
-    image_url = Rails.application.routes.url_helpers.rails_blob_url(photo.image, only_path: false, host: 'localhost:3000')
 
-    claude_service = ClaudeService.new
-    analysis, highlight_data_json = claude_service.analyze_image(image_url, photo.exif_data)
+    file_content = photo.image.download
+    content_type = photo.image.content_type
+
+    analysis, highlight_data_json = ClaudeService.new.analyze_image(file_content, content_type, photo.exif_data)
 
     photo.update(
       analysis: analysis,
