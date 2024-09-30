@@ -36,15 +36,15 @@ class ClaudeService
                   "{\n" +
                   "  \"highlights\": [\n" +
                   "    {\n" +
-                  "      \"x\": 0.1,\n" +
-                  "      \"y\": 0.2,\n" +
-                  "      \"width\": 0.3,\n" +
-                  "      \"height\": 0.4,\n" +
+                  "      \"x\": 0.11,\n" +
+                  "      \"y\": 0.22,\n" +
+                  "      \"width\": 0.33,\n" +
+                  "      \"height\": 0.44,\n" +
                   "      \"tip\": \"Tip for this area\"\n" +
                   "    }\n" +
                   "  ]\n" +
                   "}\n" +
-                  "Use relative coordinates (0.0 to 1.0) for x, y, width, and height. Include markdown formatted json data at the end of the message. Do not mention highlight data in text above it."
+                  "Use relative coordinates (0.00 to 1.00) for x, y, width, and height. Include markdown formatted json data at the end of the message. Do not mention highlight data in text above it."
           },
           {
             image: {
