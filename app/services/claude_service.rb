@@ -67,8 +67,6 @@ class ClaudeService
 
     response_text = response.dig('output', 'message', 'content', 0, 'text')
     
-    debugger
-
     # Extract analysis and highlight data
     analysis, highlight_data_json = extract_analysis_and_highlights(response_text)
 
