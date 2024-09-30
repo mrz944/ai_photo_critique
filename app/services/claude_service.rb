@@ -3,6 +3,8 @@ require 'base64'
 require 'json'
 
 class ClaudeService
+  include ExifHelper
+
   def initialize
     @client = Aws::BedrockRuntime::Client.new(
       region: 'eu-central-1',
@@ -20,14 +22,17 @@ class ClaudeService
         text: 'You are an app that analyzes images and provides tips to improve the photo based on the image content and camera settings. Give a tip for each camera setting. Respond in markdown format. Additionally, provide highlight data for specific areas of the image that need improvement.'
       }
     ]
+
+    formatted_exif = format_exif_data(exif_data)
+
     messages = [
       {
         role: 'user',
         content: [
           {
             text: "Please analyze this image and provide tips to improve the photo.\n\n" +
-                  "Here are the camera settings used:\n" +
-                  "#{exif_data}\n\n" +
+                  "Here are the EXIF data and camera settings used:\n" +
+                  "#{formatted_exif}\n\n" +
                   "Based on these settings and the image content, provide specific tips for improvement. " +
                   "Also, provide highlight data for areas that need improvement in the following JSON format:\n" +
                   "{\n" +
@@ -77,6 +82,27 @@ class ClaudeService
   end
 
   private
+
+  def format_exif_data(exif_data)
+    formatted = ""
+    exif_data.each do |key, value|
+      formatted_key = key.to_s.titleize
+      formatted_value = case key
+                        when :exposure_bias_value
+                          format_exposure_bias(value)
+                        when :f_number
+                          format_f_number(value)
+                        when :focal_length, :focal_length_in_35mm_film
+                          format_focal_length(value)
+                        when :exposure_time
+                          format_exposure_time(value)
+                        else
+                          value.to_s
+                        end
+      formatted += "#{formatted_key}: #{formatted_value}\n"
+    end
+    formatted
+  end
 
   def extract_analysis_and_highlights(response_text)
     # Split the response into analysis and highlight data
