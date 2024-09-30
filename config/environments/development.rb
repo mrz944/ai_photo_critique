@@ -74,9 +74,6 @@ Rails.application.configure do
   # Raise error when a before_action's only/except options reference missing actions
   config.action_controller.raise_on_missing_callback_actions = true
 
-  # Configure ActiveStorage to use rails_blob_url for generating URLs
-  config.active_storage.resolve_model_to_route = :rails_storage_proxy
-
   # Allow ActiveStorage to generate public URLs in development
   config.active_storage.service_urls_expire_in = 1.hour
   config.active_storage.urls_expire_in = 1.hour

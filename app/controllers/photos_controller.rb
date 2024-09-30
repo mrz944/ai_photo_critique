@@ -14,7 +14,8 @@ class PhotosController < ApplicationController
       AnalyzePhotoJob.perform_later(@photo.id)
       redirect_to analyze_photos_path(photo_id: @photo.id), notice: 'Photo uploaded successfully. Analysis in progress...'
     else
-      render :new
+      flash.now[:alert] = 'There was an error uploading the photo.'
+      render :new, status: :unprocessable_entity
     end
   end
 

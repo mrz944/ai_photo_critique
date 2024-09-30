@@ -8,6 +8,15 @@ class Photo < ApplicationRecord
 
   before_save :store_exif_data
 
+  # Add a method to get the analyze_base variant
+  def analyze_base
+    image.variant(
+      resize_to_fit: [1092, 1092],
+      saver: { quality: 90, strip: false },
+      format: :jpg
+    ).processed
+  end
+
   # Add a method to access highlight_data as a hash
   def highlight_data_hash
     JSON.parse(highlight_data) if highlight_data.present?
@@ -19,7 +28,7 @@ class Photo < ApplicationRecord
     return unless image.attached?
 
     unless image.blob.byte_size <= 10.megabyte
-      errors.add(:image, "is too big")
+      errors.add(:image, "is too big, max filesize: 10 MB")
     end
 
     acceptable_types = ["image/jpeg", "image/png"]

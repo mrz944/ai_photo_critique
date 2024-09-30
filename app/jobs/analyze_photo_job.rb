@@ -4,8 +4,8 @@ class AnalyzePhotoJob < ApplicationJob
   def perform(photo_id)
     photo = Photo.find(photo_id)
 
-    file_content = photo.image.download
-    content_type = photo.image.content_type
+    file_content = photo.analyze_base.download
+    content_type = 'image/jpeg' # The analyze_base variant is always JPEG
 
     analysis, highlight_data_json = ClaudeService.new.analyze_image(file_content, content_type, photo.exif_data)
 
