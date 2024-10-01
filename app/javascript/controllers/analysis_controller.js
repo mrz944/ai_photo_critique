@@ -2,7 +2,7 @@ import { Controller } from "@hotwired/stimulus"
 import consumer from "../channels/consumer"
 
 export default class extends Controller {
-  static targets = ["result", "highlights"]
+  static targets = ["result", "highlights", "toggleButton"]
   static values = { photoId: Number, initialHighlightData: Object }
 
   connect() {
@@ -75,5 +75,10 @@ export default class extends Controller {
         })
       })
     }
+  }
+
+  toggleHighlights() {
+    this.highlightsTarget.classList.toggle('hidden')
+    this.toggleButtonTarget.textContent = this.highlightsTarget.classList.contains('hidden') ? 'Show Highlights' : 'Hide Highlights'
   }
 }

@@ -10,7 +10,7 @@
   </div>
 
   <div class="mb-4">
-    <button id="toggle-highlights" class="px-4 py-2 bg-blue-500 text-white rounded hover:bg-blue-600">
+    <button data-analysis-target="toggleButton" data-action="click->analysis#toggleHighlights" class="px-4 py-2 bg-blue-500 text-white rounded hover:bg-blue-600">
       Hide Highlights
     </button>
   </div>
@@ -26,19 +26,6 @@
 
   <%= link_to "Upload Another Photo", new_photo_path, class: "inline-block px-4 py-2 bg-blue-500 text-white rounded hover:bg-blue-600" %>
 </div>
-
-<script>
-  document.addEventListener('DOMContentLoaded', function() {
-    const toggleButton = document.getElementById('toggle-highlights');
-    const highlightsContainer = document.getElementById('highlights-container');
-
-    // Toggle highlights visibility
-    toggleButton.addEventListener('click', () => {
-      highlightsContainer.classList.toggle('hidden');
-      toggleButton.textContent = highlightsContainer.classList.contains('hidden') ? 'Show Highlights' : 'Hide Highlights';
-    });
-  });
-</script>
 
 <style>
   #photo-container {

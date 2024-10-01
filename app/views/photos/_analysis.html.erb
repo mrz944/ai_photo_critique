@@ -4,10 +4,10 @@
     <%= Kramdown::Document.new(photo.analysis).to_html.html_safe %>
   </div>
 <% else %>
-  <div id="analysis-loader" class="flex flex-col items-center">
+  <div id="analysis-loader" class="flex flex-col items-center" data-controller="loading-text">
     <div class="loader mb-4"></div>
-    <div id="loading-text-container" class="h-16 overflow-hidden">
-      <p id="loading-text" class="text-gray-500">Analyzing pixels with AI magic...</p>
+    <div class="h-16 overflow-hidden">
+      <p data-loading-text-target="text" class="text-gray-500">Analyzing pixels with AI magic...</p>
     </div>
   </div>
 
@@ -31,40 +31,8 @@
       10%, 90% { opacity: 1; transform: translateY(0); }
     }
 
-    #loading-text {
+    [data-loading-text-target="text"] {
       animation: slideAndFade 3s ease-in-out;
     }
   </style>
-
-  <script>
-    document.addEventListener('DOMContentLoaded', function() {
-      const loadingTexts = [
-        "Analyzing pixels with AI magic...",
-        "Decoding the secrets of your photo...",
-        "Consulting with digital art critics...",
-        "Calculating the perfect filter...",
-        "Searching for hidden Easter eggs...",
-        "Measuring the photogenic quotient...",
-        "Comparing to famous masterpieces...",
-        "Checking if it's hanging straight...",
-        "Detecting any photobombing squirrels...",
-        "Ensuring no one blinked..."
-      ];
-
-      const loadingTextElement = document.getElementById('loading-text');
-
-      function getRandomText() {
-        return loadingTexts[Math.floor(Math.random() * loadingTexts.length)];
-      }
-
-      function updateLoadingText() {
-        loadingTextElement.style.animation = 'none';
-        loadingTextElement.offsetHeight; // Trigger reflow
-        loadingTextElement.style.animation = null;
-        loadingTextElement.textContent = getRandomText();
-      }
-
-      setInterval(updateLoadingText, 3000); // Change text every 3 seconds
-    });
-  </script>
 <% end %>
