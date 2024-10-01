@@ -15,4 +15,13 @@ Rails.application.routes.draw do
   resources :photos, only: [:new, :create] do
     get 'analyze', on: :collection
   end
+
+  mount GoodJob::Engine => 'jobs'
+  # TODO: uncomment after adding devise
+  # authenticate :user do
+  #   mount GoodJob::Engine => 'jobs'
+  # end
+
+  # Mount ActionCable
+  mount ActionCable.server => '/cable'
 end
