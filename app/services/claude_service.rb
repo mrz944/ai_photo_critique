@@ -33,7 +33,7 @@ class ClaudeService
       "    }\n" +
       "  ]\n" +
       "}\n" +
-      "Use relative coordinates (0.00 to 1.00) for x, y, width, and height. Include markdown formatted json data at the end of the message. Do not mention highlight data in text above it."
+      "Use relative coordinates (0.00 to 1.00) for x, y, width, and height. Include markdown formatted json data in blockcode at the end of the message. Do not mention highlight data in text above it."
 
     formatted_exif = format_exif_data(exif_data)
 
@@ -74,7 +74,7 @@ class ClaudeService
     })
 
     response_text = response.dig('output', 'message', 'content', 0, 'text')
-    
+
     # Extract analysis and highlight data
     analysis, highlight_data_json = extract_analysis_and_highlights(response_text)
 

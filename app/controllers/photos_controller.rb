@@ -21,10 +21,6 @@ class PhotosController < ApplicationController
 
   def analyze
     @photo = Photo.find(params[:photo_id])
-    if @photo.analysis
-      @markdown_analysis = Kramdown::Document.new(@photo.analysis).to_html
-      @highlight_data = @photo.highlight_data_hash
-    end
   rescue ActiveRecord::RecordNotFound
     redirect_to root_path, alert: 'Photo not found.'
   end

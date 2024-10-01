@@ -13,11 +13,30 @@ class AnalyzePhotoJob < ApplicationJob
       analysis: analysis,
       highlight_data: highlight_data_json
     )
+
+    broadcast_analysis_update(photo)
   rescue StandardError => e
     Rails.logger.error "Error analyzing photo #{photo_id}: #{e.message}"
     photo.update(
       analysis: "Error: Unable to analyze the image. Please try again later.",
       highlight_data: nil
+    )
+    broadcast_analysis_update(photo)
+  end
+
+  private
+
+  def broadcast_analysis_update(photo)
+    analysis_html = ApplicationController.render(
+      partial: 'photos/analysis',
+      locals: { photo: photo }
+    )
+    ActionCable.server.broadcast(
+      "photo_analysis_#{photo.id}",
+      {
+        analysis_html: analysis_html,
+        highlight_data: photo.highlight_data
+      }
     )
   end
 end

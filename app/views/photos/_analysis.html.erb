@@ -1,0 +1,70 @@
+<h2 class="text-xl font-semibold mb-2">AI Analysis:</h2>
+<% if photo.analysis.present? %>
+  <div class="text-gray-700 prose prose-lg prose-gray max-w-none">
+    <%= Kramdown::Document.new(photo.analysis).to_html.html_safe %>
+  </div>
+<% else %>
+  <div id="analysis-loader" class="flex flex-col items-center">
+    <div class="loader mb-4"></div>
+    <div id="loading-text-container" class="h-16 overflow-hidden">
+      <p id="loading-text" class="text-gray-500">Analyzing pixels with AI magic...</p>
+    </div>
+  </div>
+
+  <style>
+    .loader {
+      border: 5px solid #f3f3f3;
+      border-top: 5px solid #3498db;
+      border-radius: 50%;
+      width: 50px;
+      height: 50px;
+      animation: spin 1s linear infinite;
+    }
+
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    @keyframes slideAndFade {
+      0%, 100% { opacity: 0; transform: translateY(20px); }
+      10%, 90% { opacity: 1; transform: translateY(0); }
+    }
+
+    #loading-text {
+      animation: slideAndFade 3s ease-in-out;
+    }
+  </style>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      const loadingTexts = [
+        "Analyzing pixels with AI magic...",
+        "Decoding the secrets of your photo...",
+        "Consulting with digital art critics...",
+        "Calculating the perfect filter...",
+        "Searching for hidden Easter eggs...",
+        "Measuring the photogenic quotient...",
+        "Comparing to famous masterpieces...",
+        "Checking if it's hanging straight...",
+        "Detecting any photobombing squirrels...",
+        "Ensuring no one blinked..."
+      ];
+
+      const loadingTextElement = document.getElementById('loading-text');
+
+      function getRandomText() {
+        return loadingTexts[Math.floor(Math.random() * loadingTexts.length)];
+      }
+
+      function updateLoadingText() {
+        loadingTextElement.style.animation = 'none';
+        loadingTextElement.offsetHeight; // Trigger reflow
+        loadingTextElement.style.animation = null;
+        loadingTextElement.textContent = getRandomText();
+      }
+
+      setInterval(updateLoadingText, 3000); // Change text every 3 seconds
+    });
+  </script>
+<% end %>
