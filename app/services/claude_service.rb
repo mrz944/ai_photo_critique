@@ -17,11 +17,23 @@ class ClaudeService
 
   def analyze_image(file_content, content_type, exif_data)
     model_id = 'anthropic.claude-3-5-sonnet-20240620-v1:0'
-    system_prompts = [
-      {
-        text: 'You are an app that analyzes images and provides tips to improve the photo based on the image content and camera settings. Give a tip for each camera setting. Respond in markdown format. Additionally, provide highlight data for specific areas of the image that need improvement.'
-      }
-    ]
+
+    system_prompt = "You are an app that analyzes images and provides tips to improve the photo based on the image content and camera settings.\n" +
+      "Give a tip for each camera setting. Respond in markdown format.\n" +
+      "Additionally, provide highlight data for specific areas of the image that need improvement.\n" +
+      "Also, provide highlight data for areas that need improvement in the following JSON format:\n" +
+      "{\n" +
+      "  \"highlights\": [\n" +
+      "    {\n" +
+      "      \"x\": 0.11,\n" +
+      "      \"y\": 0.22,\n" +
+      "      \"width\": 0.33,\n" +
+      "      \"height\": 0.44,\n" +
+      "      \"tip\": \"Tip for this area\"\n" +
+      "    }\n" +
+      "  ]\n" +
+      "}\n" +
+      "Use relative coordinates (0.00 to 1.00) for x, y, width, and height. Include markdown formatted json data at the end of the message. Do not mention highlight data in text above it."
 
     formatted_exif = format_exif_data(exif_data)
 
@@ -33,20 +45,7 @@ class ClaudeService
             text: "Please analyze this image and provide tips to improve the photo.\n\n" +
                   "Here are the EXIF data and camera settings used:\n" +
                   "#{formatted_exif}\n\n" +
-                  "Based on these settings and the image content, provide specific tips for improvement. " +
-                  "Also, provide highlight data for areas that need improvement in the following JSON format:\n" +
-                  "{\n" +
-                  "  \"highlights\": [\n" +
-                  "    {\n" +
-                  "      \"x\": 0.11,\n" +
-                  "      \"y\": 0.22,\n" +
-                  "      \"width\": 0.33,\n" +
-                  "      \"height\": 0.44,\n" +
-                  "      \"tip\": \"Tip for this area\"\n" +
-                  "    }\n" +
-                  "  ]\n" +
-                  "}\n" +
-                  "Use relative coordinates (0.00 to 1.00) for x, y, width, and height. Include markdown formatted json data at the end of the message. Do not mention highlight data in text above it."
+                  "Based on these settings and the image content, provide specific tips for improvement."
           },
           {
             image: {
@@ -63,7 +62,11 @@ class ClaudeService
     response = @client.converse({
       model_id: model_id,
       messages: messages,
-      system: system_prompts,
+      system: [
+        {
+          text: system_prompt
+        }
+      ],
       inference_config: {
         max_tokens: 4096,
         temperature: 0.7
