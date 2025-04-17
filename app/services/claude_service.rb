@@ -7,16 +7,23 @@ class ClaudeService
 
   def initialize
     @client = Aws::BedrockRuntime::Client.new(
-      region: 'eu-central-1',
+      region: ENV['AWS_REGION'] || Rails.application.credentials.dig(:aws, :region) || 'us-east-1',
       credentials: Aws::Credentials.new(
-        Rails.application.credentials.dig(:aws, :bedrock, :access_key_id),
-        Rails.application.credentials.dig(:aws, :bedrock, :secret_access_key)
+        ENV['AWS_ACCESS_KEY_ID'] || Rails.application.credentials.dig(:aws, :access_key_id),
+        ENV['AWS_SECRET_ACCESS_KEY'] || Rails.application.credentials.dig(:aws, :secret_access_key)
       )
     )
   end
 
   def analyze_image(file_content, content_type, exif_data)
-    model_id = 'anthropic.claude-3-5-sonnet-20240620-v1:0'
+    # Check if demo mode is enabled
+    if ENV['DEMO_MODE'] == 'true'
+      return get_demo_response(content_type)
+    end
+    
+    model_id = ENV['CLAUDE_MODEL_ID'] || 
+               Rails.application.credentials.dig(:aws, :bedrock, :model_id) || 
+               'anthropic.claude-3-5-sonnet-20240620-v1:0'
 
     system_prompt = "You are an app that analyzes images and provides tips to improve the photo based on the image content and camera settings.\n" +
       "Give a tip for each camera setting. Respond in markdown format.\n" +
@@ -82,6 +89,27 @@ class ClaudeService
   rescue StandardError => e
     Rails.logger.error "Error in ClaudeService: #{e.message}"
     ['Error: Unable to analyze the image. Please try again later.', nil]
+  end
+  
+  # Get a demo response from the sample files
+  def get_demo_response(content_type)
+    # Determine which sample to use based on content type or randomly select one
+    sample_types = ['landscape', 'portrait', 'macro']
+    sample_type = sample_types.sample
+    
+    # Try to load the sample file
+    begin
+      sample_path = Rails.root.join('config', 'demo_responses', "#{sample_type}_sample.json")
+      sample_data = JSON.parse(File.read(sample_path))
+      
+      analysis = sample_data['analysis']
+      highlight_data_json = sample_data['highlight_data'].to_json
+      
+      return [analysis, highlight_data_json]
+    rescue StandardError => e
+      Rails.logger.error "Error loading demo response: #{e.message}"
+      return ["# Demo Analysis\n\nThis is a placeholder analysis in demo mode. Please check the demo configuration.", nil]
+    end
   end
 
   private

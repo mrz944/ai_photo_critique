@@ -1,0 +1,35 @@
+{
+  "analysis": "# Photo Analysis\n\n## Composition\n\nThis portrait shows good use of framing, with the subject positioned slightly off-center following the rule of thirds. The head and eyes are well-placed in the frame, creating a natural focal point. There's good separation between the subject and the background, which helps the portrait stand out.\n\n## Lighting\n\nThe lighting appears to be soft and flattering, likely from a window or diffused light source. The main light is positioned at approximately 45 degrees to the subject, creating pleasant shadows that define facial features without being harsh. The catch lights in the eyes add life to the portrait.\n\n## Technical Aspects\n\n### Aperture (f/2.8)\nGood choice for a portrait, creating a shallow depth of field that separates the subject from the background. The face is in focus while the background is pleasantly blurred. Consider stopping down slightly to f/3.2 or f/3.5 to ensure both eyes are completely sharp.\n\n### Shutter Speed (1/125s)\nAppropriate for a handheld portrait shot, preventing motion blur from camera shake or slight subject movement.\n\n### ISO (400)\nReasonable choice that balances the need for sufficient light while keeping noise under control. In better lighting conditions, you might consider lowering to ISO 200 or 100 for even cleaner results.\n\n### Focal Length (85mm)\nExcellent choice for portraiture, providing flattering compression of facial features and good subject isolation. This focal length also allows for comfortable working distance between photographer and subject.\n\n## Suggestions for Improvement\n\n1. The lighting ratio between the main light and fill light could be adjusted to create more dimension in the face\n2. Consider adding a subtle hair light to separate the subject's hair from the background\n3. The composition could be improved by leaving slightly more space on the side the subject is facing (looking room)\n4. Pay attention to the catchlights in the eyes - ideally they should be positioned in the upper part of the eye at 10 or 2 o'clock",
+  "highlight_data": {
+    "highlights": [
+      {
+        "x": 0.4,
+        "y": 0.3,
+        "width": 0.2,
+        "height": 0.15,
+        "tip": "The eyes could benefit from stronger catchlights positioned at 10 or 2 o'clock"
+      },
+      {
+        "x": 0.65,
+        "y": 0.35,
+        "width": 0.25,
+        "height": 0.3,
+        "tip": "Consider adding more space on this side for better 'looking room'"
+      },
+      {
+        "x": 0.3,
+        "y": 0.2,
+        "width": 0.4,
+        "height": 0.2,
+        "tip": "A subtle hair light would help separate the subject from the background"
+      },
+      {
+        "x": 0.25,
+        "y": 0.45,
+        "width": 0.3,
+        "height": 0.25,
+        "tip": "The shadow side of the face could use slightly more fill light for better facial modeling"
+      }
+    ]
+  }
+}
