@@ -17,9 +17,9 @@ class ExifExtractorService
         lens_make: exif.lens_make,
         lens_model: exif.lens_model,
         exposure_time: exif.exposure_time,
-        exposure_bias_value: exif.exposure_bias_value,
+        exposure_bias: exif.exposure_bias_value,
         f_number: exif.fnumber,
-        iso_speed_ratings: exif.iso_speed_ratings,
+        iso: exif.iso_speed_ratings,
         focal_length: exif.focal_length,
         focal_length_in_35mm_film: exif.focal_length_in_35mm_film,
         datetime: exif.date_time_original

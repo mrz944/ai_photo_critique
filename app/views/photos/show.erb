@@ -17,14 +17,12 @@
 
   <div class="bg-gray-100 p-4 rounded-lg mb-6">
     <h2 class="text-xl font-semibold mb-2">EXIF Data:</h2>
-    <%= render partial: 'exif_data', locals: { exif_data: @photo.exif_data } %>
+    <pre><%= render partial: 'exif_data', locals: { exif_data: @photo.exif_data } %></pre>
   </div>
 
   <div class="bg-gray-100 p-4 rounded-lg mb-6" data-analysis-target="result">
     <%= render partial: 'analysis', locals: { photo: @photo } %>
   </div>
-
-  <%= link_to "Upload Another Photo", new_photo_path, class: "inline-block px-4 py-2 bg-blue-500 text-white rounded hover:bg-blue-600" %>
 </div>
 
 <style>

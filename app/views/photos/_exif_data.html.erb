@@ -1,27 +1,18 @@
-<% if exif_data.present? %>
-  <table class="table-auto w-full">
-    <tbody>
-      <% exif_data.each do |key, value| %>
-        <tr>
-          <td class="font-semibold pr-4"><%= key.to_s.titleize %>:</td>
-          <td>
-            <% case key %>
-            <% when 'exposure_bias_value' %>
-              <%= format_exposure_bias(value) %>
-            <% when 'f_number' %>
-              <%= format_f_number(value) %>
-            <% when 'focal_length', 'focal_length_in_35mm_film' %>
-              <%= format_focal_length(value) %>
-            <% when 'exposure_time' %>
-              <%= format_exposure_time(value) %>
-            <% else %>
-              <%= value %>
-            <% end %>
-          </td>
-        </tr>
-      <% end %>
-    </tbody>
-  </table>
-<% else %>
-  <p class="text-gray-500">No EXIF data available for this image.</p>
-<% end %>
+<% if exif_data.present? -%>
+<% exif_data.each do |key, value| -%>
+<%= "#{key.to_s.titleize}: " %><%= case key
+when 'exposure_bias_value'
+  format_exposure_bias(value)
+when 'f_number'
+  format_f_number(value)
+when 'focal_length', 'focal_length_in_35mm_film'
+  format_focal_length(value)
+when 'exposure_time'
+  format_exposure_time(value)
+else
+  value
+end -%><%= "\n" -%>
+<% end -%>
+<% else -%>
+No EXIF data available for this image.
+<% end -%>

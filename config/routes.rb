@@ -11,10 +11,9 @@ Rails.application.routes.draw do
 
   # Defines the root path route ("/")
   root 'photos#new'
-  
-  resources :photos, only: [:new, :create] do
-    get 'analyze', on: :collection
-  end
+
+  get '/photos/:photo_id', to: 'photos#show', as: 'photos'
+  resources :photos, only: [:new, :create]
 
   mount GoodJob::Engine => 'jobs'
   # TODO: uncomment after adding devise
